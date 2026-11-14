@@ -1,0 +1,2 @@
+CMSIS headers are included to define register addresses. 
+No HAL or LL are used in this project.

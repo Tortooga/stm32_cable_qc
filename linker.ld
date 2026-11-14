@@ -8,26 +8,26 @@ ENTRY(Reset_Handler)
 
 SECTIONS
 {
-    .isr_vector: ALIGN(256)
+    .isr_vector : ALIGN(256) 
     {
         KEEP(*(.isr_vector))
     } >FLASH
 
-    .text: ALIGN(4)
+    .text : ALIGN(4)  
     {
         *(.rodata*)
         . = ALIGN(4);
         *(.text*)
     } >FLASH
 
-    .data: ALIGN(4)
+    .data : ALIGN(4)  
     {
         _sdata_vma = .;
         *(.data*)
         _edata_vma = .;
     } >SRAM AT> FLASH
 
-    .bss: ALIGN(4)
+    .bss : ALIGN(4) 
     {
         _sbss = .;
         *(.bss*)

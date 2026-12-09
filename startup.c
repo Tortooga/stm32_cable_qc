@@ -12,7 +12,7 @@ extern uint32_t _edata_lma;
 
 extern uint32_t _estack;
 
-void main(void);
+int main(void);
 
 void Default_Handler(void)
 {

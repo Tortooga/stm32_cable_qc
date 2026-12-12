@@ -6,9 +6,14 @@
 void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index);
 
 /*
-    Configures a GPIO pin to input pulled down. 
+    Configures GPIO pin to input pulled down. 
 */
 void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index);
+
+/*
+    Configures GPIO pin to input pulled up.
+*/
+void gpio_pin_input_pull_up_init(GPIO_TypeDef *port, uint8_t pin_index);
 
 /*
     Enables the peripheral clock for the given IO port

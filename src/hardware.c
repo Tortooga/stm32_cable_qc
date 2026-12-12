@@ -1,9 +1,11 @@
 #include <stdbool.h>
 #include <stdint.h>
+#include <sys/types.h>
 
 
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
+#include "hardware.h"
 
 /* GPIO */
 
@@ -19,7 +21,7 @@
 // The value to offset the pin index by when reseting it using BSRR
 #define BSRR_RESET_PIN_OFFSET 16
 
-/* Configuration Bit Masks */
+/* Configuration Register Bit Masks */
 
 // Push pull output at 2MHz
 #define CR_PUSH_PULL_BIT_MASK 0b0010
@@ -101,15 +103,13 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
 }
 
 /*
-    Configures a GPIO pin to input pulled down. 
+    Configures GPIO pin's control register to input.
+    Does not modify ODR (does not pull -up or -down) 
 */
-void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index)
+void gpio_pin_input_init(GPIO_TypeDef *port, uint8_t pin_index)
 {
     bool cr_is_high;
     uint8_t cr_pin_index = gpio_pin_cr_clear(port, pin_index, &cr_is_high);
-
-    // Preparing pull down setting by clearing corsponding ODR bit
-    port->ODR &= ~(1U << pin_index);
 
     // Setting the relevant bits in the control register
     if (cr_is_high)
@@ -120,6 +120,30 @@ void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index)
     {
         port->CRL |= CR_INPUT_BIT_MASK << (cr_pin_index * CR_FIELD_WIDTH);
     }
+}
+
+/*
+    Configures GPIO pin to input pulled down. 
+*/
+void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index)
+{
+    // Preparing pull down setting by clearing corresponding ODR bit
+    gpio_pin_set_reset(port, pin_index, false);
+
+    // Modifying configuration register to initialise pin as input
+    gpio_pin_input_init(port, pin_index);
+}
+
+/*
+    Configures GPIO pin to input pulled up.
+*/
+void gpio_pin_input_pull_up_init(GPIO_TypeDef *port, uint8_t pin_index)
+{
+    // Preparing pull up setting by setting corresponding ODR bit
+    gpio_pin_set_reset(port, pin_index, true);
+
+    // Modifying configuration register to initialise pin as input
+    gpio_pin_input_init(port, pin_index);
 }
 
 /*

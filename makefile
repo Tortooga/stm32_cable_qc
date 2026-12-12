@@ -1,9 +1,18 @@
 CC = arm-none-eabi-gcc
+DEBUGGER = arm-none-eabi-gdb
+
 CPUFLAGS = -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 WFLAGS = -Wall -Wextra
 IFLAGS = -I include -I CMSIS/cmsis-device-f1/Include -I CMSIS/cmsis-core/Include
 DFLAGS = -D STM32F103xB
-.PHONY = build
+.PHONY = build program
+
+program:
+	$(DEBUGGER) bin/firmware.elf -batch -q \
+	-ex "target remote localhost:3333" \
+	-ex "monitor reset init" \
+	-ex "monitor flash write_image erase bin/firmware.elf" \
+	-ex "monitor resume" 
 
 build: bin/firmware.elf
 

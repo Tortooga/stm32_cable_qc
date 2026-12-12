@@ -200,3 +200,13 @@ void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set)
 
     port->BSRR = 1U << (pin_index + offset);
 }
+
+/*
+    Reads pin's bit in the input data register.
+    Returns true if the bits value is 1.
+    Returns false if the bits value is 0.
+*/
+bool gpio_pin_input_read(GPIO_TypeDef *port, uint8_t pin_index)
+{
+    return port->IDR & (1U << pin_index);
+}

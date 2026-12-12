@@ -26,3 +26,10 @@ bool gpio_clock_enable(GPIO_TypeDef *port);
     Uses atomic bit set/reset to modify pin's output data register.
 */
 void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set);
+
+/*
+    Reads pin's bit in the input data register.
+    Returns true if the bits value is 1.
+    Returns false if the bits value is 0.
+*/
+bool gpio_pin_input_read(GPIO_TypeDef *port, uint8_t pin_index);

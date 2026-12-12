@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "stm32f1xx.h"
 
@@ -8,3 +9,10 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index);
     Configures a GPIO pin to input pulled down. 
 */
 void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index);
+
+/*
+    Enables the peripheral clock for the given IO port
+    Returns true if the supplied port is valid
+    Otherwise returns false.
+*/
+bool gpio_clock_enable(GPIO_TypeDef *port);

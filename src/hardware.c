@@ -117,3 +117,43 @@ void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index)
         port->CRL |= CR_INPUT_BIT_MASK << (cr_pin_index * CR_FIELD_WIDTH);
     }
 }
+
+/*
+    Enables the peripheral clock for the given IO port
+    Returns true if the supplied port is valid
+    Otherwise returns false.
+*/
+bool gpio_clock_enable(GPIO_TypeDef *port)
+{
+    if (port == GPIOA)
+    {
+        RCC->APB2ENR |= (1U << 2);
+        return true;
+    }
+
+    if (port == GPIOB)
+    {
+        RCC->APB2ENR |= (1U << 3);
+        return true;
+    }
+
+    if (port == GPIOC)
+    {
+        RCC->APB2ENR |= (1U << 4);
+        return true;
+    }
+
+    if (port == GPIOD)
+    {
+        RCC->APB2ENR |= (1U << 5);
+        return true;
+    }
+
+    if (port == GPIOE)
+    {
+        RCC->APB2ENR |= (1U << 6);
+        return true;
+    }
+
+    return false;
+}

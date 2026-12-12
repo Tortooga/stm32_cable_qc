@@ -16,3 +16,8 @@ void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index);
     Otherwise returns false.
 */
 bool gpio_clock_enable(GPIO_TypeDef *port);
+
+/*
+    Uses atomic bit set/reset to modify pin's output data register.
+*/
+void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set);

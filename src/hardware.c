@@ -16,6 +16,9 @@
 // The amount of bits allocated to a given pin in a GPIO configuration register
 #define CR_FIELD_WIDTH 4
 
+// The value to offset the pin index by when reseting it using BSRR
+#define BSRR_RESET_PIN_OFFSET 16
+
 /* Configuration Bit Masks */
 
 // Push pull output at 2MHz
@@ -23,6 +26,7 @@
 
 // Input (pull-down is configured in ODR)
 #define CR_INPUT_BIT_MASK 0b1000
+
 
 /*
     Clears GPIO pin's configuration bits.
@@ -156,4 +160,19 @@ bool gpio_clock_enable(GPIO_TypeDef *port)
     }
 
     return false;
+}
+
+/*
+    Uses atomic bit set/reset to modify pin's output data register.
+*/
+void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set)
+{
+    uint8_t offset = 0;
+
+    if (!set)
+    {
+        offset = BSRR_RESET_PIN_OFFSET;
+    }
+
+    port->BSRR = 1U << (pin_index + offset);
 }

@@ -5,9 +5,8 @@
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
 
-/*
-    GPIO
-*/
+/* GPIO */
+
 // Index of the first pin addressed in GPIOx_CRH
 #define FIRST_HIGH_REGISTER_INDEX 8
 
@@ -17,7 +16,13 @@
 // The amount of bits allocated to a given pin in a GPIO configuration register
 #define CR_FIELD_WIDTH 4
 
+/* Configuration Bit Masks */
+
+// Push pull output at 2MHz
 #define CR_PUSH_PULL_BIT_MASK 0b0010
+
+// Input (pull-down is configured in ODR)
+#define CR_INPUT_BIT_MASK 0b1000
 
 /*
     Clears GPIO pin's configuration bits.
@@ -89,8 +94,6 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
 
     /* Initialising output value to low in ODR */
     port->ODR &= ~(1U << pin_index);
-
-    //port->ODR &= ~(1U << pin_index);
 }
 
 /*
@@ -98,5 +101,19 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
 */
 void gpio_pin_input_pull_down_init(GPIO_TypeDef *port, uint8_t pin_index)
 {
-    //
+    bool cr_is_high;
+    uint8_t cr_pin_index = gpio_pin_cr_clear(port, pin_index, &cr_is_high);
+
+    // Preparing pull down setting by clearing corsponding ODR bit
+    port->ODR &= ~(1U << pin_index);
+
+    // Setting the relevant bits in the control register
+    if (cr_is_high)
+    {
+        port->CRH |= CR_INPUT_BIT_MASK << (cr_pin_index * CR_FIELD_WIDTH);
+    }
+    else
+    {
+        port->CRL |= CR_INPUT_BIT_MASK << (cr_pin_index * CR_FIELD_WIDTH);
+    }
 }

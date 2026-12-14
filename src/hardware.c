@@ -30,6 +30,9 @@
 #define CR_INPUT_BIT_MASK 0b1000
 
 
+bool section_is_equal_to_mask(uint32_t bit_mask, uint32_t reg, uint8_t first_bit_index, uint8_t section_width);
+
+
 /*
     Clears GPIO pin's configuration bits.
     Returns pin's index relative to configuration register.
@@ -209,4 +212,68 @@ void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set)
 bool gpio_pin_input_read(GPIO_TypeDef *port, uint8_t pin_index)
 {
     return port->IDR & (1U << pin_index);
+}
+
+/*
+    Returns the pin state if it is valid
+    Returns unknown if the pin state is invalid
+*/
+PinState get_pin_state(GPIO_TypeDef *port, uint8_t pin_index)
+{
+    volatile uint32_t *config_reg;
+    uint8_t adjusted_pin_index;
+
+    if (pin_index >= FIRST_HIGH_REGISTER_INDEX)
+    {
+        adjusted_pin_index = pin_index + CRH_INDEX_ADJUSTMENT_TERM;
+        config_reg = &port->CRH; 
+    }
+    else
+    {
+        adjusted_pin_index = pin_index;
+        config_reg = &port->CRL;
+    }
+
+    const uint8_t first_bit_index = CR_FIELD_WIDTH * adjusted_pin_index;
+
+    if (section_is_equal_to_mask(
+        CR_PUSH_PULL_BIT_MASK, 
+        *config_reg, 
+        first_bit_index, 
+        CR_FIELD_WIDTH))
+    {
+        return PIN_CONF_OUT;
+    }
+    
+    if (section_is_equal_to_mask(
+        CR_INPUT_BIT_MASK,
+        *config_reg,
+        first_bit_index,
+        CR_FIELD_WIDTH
+    ))
+    {
+        if (port->ODR & (1U << pin_index))
+        {
+            return PIN_CONF_IN_UP;
+        }
+
+        return PIN_CONF_IN_DOWN;
+    }
+
+    return UNKNOWN;
+}
+
+/*
+    Compares bit mask to a section of bits within a register.
+    section_width is the width of the bit mask; section_width + first_bit_index <= 32 bits.
+*/
+bool section_is_equal_to_mask(uint32_t bit_mask, uint32_t reg, uint8_t first_bit_index, uint8_t section_width)
+{
+    // This bit mask contains a '1' in the position of the relevent bits in reg and '0' in the other positions
+    const uint32_t target_bits_mask = (~(~0U << section_width) << first_bit_index);
+    
+    // This value only expresses the '1's present within the relevent bits in the reg
+    const uint32_t target_bits = reg & target_bits_mask;
+    
+    return target_bits == (bit_mask << first_bit_index);
 }

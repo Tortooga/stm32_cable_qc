@@ -3,6 +3,19 @@
 
 #include "stm32f1xx.h"
 
+/*
+    These are the relevent pin states.
+    PIN_CONF_OUT is always at 2MHz.
+    UNKNOWN represents any invalid or irrelevant pin state.
+*/
+typedef enum
+{
+    PIN_CONF_OUT,
+    PIN_CONF_IN_DOWN,
+    PIN_CONF_IN_UP,
+    UNKNOWN,
+} PinState;
+
 void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index);
 
 /*
@@ -33,3 +46,9 @@ void gpio_pin_set_reset(GPIO_TypeDef *port, uint8_t pin_index, bool set);
     Returns false if the bits value is 0.
 */
 bool gpio_pin_input_read(GPIO_TypeDef *port, uint8_t pin_index);
+
+/*
+    Returns the pin state if it is valid
+    Returns unknown if the pin state is invalid
+*/
+PinState get_pin_state(GPIO_TypeDef *port, uint8_t pin_index);

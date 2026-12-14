@@ -89,7 +89,10 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
 {
     bool cr_is_high;
     uint8_t cr_pin_index = gpio_pin_cr_clear(port, pin_index, &cr_is_high);
-
+    
+    /* Initialising output value to low in ODR */
+    port->ODR &= ~(1U << pin_index);
+    
     /* Setting Configuration in CR register */
     
     if (cr_is_high)
@@ -101,8 +104,6 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
         port->CRL |= CR_PUSH_PULL_BIT_MASK << (cr_pin_index * CR_FIELD_WIDTH);
     }
 
-    /* Initialising output value to low in ODR */
-    port->ODR &= ~(1U << pin_index);
 }
 
 /*

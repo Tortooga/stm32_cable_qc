@@ -2,6 +2,8 @@
 
 #include "stm32f1xx.h"
 
+#define DEBUG_LED_PIN_INDEX 12
+#define DEBUG_LED_PORT GPIOB
 /*
     Defines the attributes of a terminal on one end of a wire. 
     A given cable has one or more wires.
@@ -19,8 +21,6 @@ typedef struct
 {
     WireTerminal input_terminal;
     WireTerminal output_terminal;
-
-    //TODO: add "bool standby" if true it means both terminals are configured to input pulled down
 } WireConnection;
 
 /*
@@ -33,8 +33,6 @@ typedef struct
 } CableConnection;
 
 /*
-    Configures a GPIO pin to general purpose output push-pull,
-    with a maximum output speed of 2MHz. It initializes the pins 
-    to LOW.
+    Configures and enables the pin driving the debug led.
 */
-void terminal_out_push_pull_init(WireTerminal *terminal);
+void halt_and_report_error(void);

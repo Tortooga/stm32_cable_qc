@@ -75,3 +75,13 @@ void wire_output_set_reset(WireConnection *wire, bool set)
 
     gpio_pin_set_reset(wire->output_terminal.port, wire->output_terminal.pin_index, set);
 }
+
+/*
+    Returns the input state of the input terminal pin. 
+*/
+bool wire_input_read(WireConnection *wire)
+{
+    /* Input terminal pins are always configured to input */
+
+    return gpio_pin_input_read(wire->input_terminal.port, wire->input_terminal.pin_index);
+}

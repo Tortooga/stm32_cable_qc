@@ -53,3 +53,8 @@ void configure_cable_safe_mode_test(CableConnection *cable, uint32_t test_connec
     sets/resets output pin.
 */
 void wire_output_set_reset(WireConnection *wire, bool set);
+
+/*
+    Returns the input state of the input terminal pin. 
+*/
+bool wire_input_read(WireConnection *wire);

@@ -18,3 +18,44 @@ void halt_and_report_error(void)
 
     while (true);
 }
+
+/*
+    Configures each pin according to its terminal
+*/
+void configure_test_wire(WireConnection *wire)
+{
+    // ODR bit initialised to 0
+    gpio_pin_push_pull_init(wire->output_terminal.port, wire->output_terminal.pin_index);
+
+    gpio_pin_input_pull_down_init(wire->input_terminal.port, wire->input_terminal.pin_index);
+}
+
+/* 
+    Both input and output terminals are set to input by default to avoid output contention
+*/
+void configure_wire_to_safe_mode_default(WireConnection *wire)
+{
+    gpio_pin_input_pull_down_init(wire->input_terminal.port, wire->input_terminal.pin_index);
+    gpio_pin_input_pull_down_init(wire->output_terminal.port, wire->output_terminal.pin_index);
+}
+
+/*
+    connection_index is the index of the connection to be tested in cable.wire_connections.
+    Configures the pin corresponding to the output terminal on the wire being tested to output.
+    For safety, all other pins are configured to input pulled down.
+    connection_index < cable.connections_amount.
+*/
+void configure_cable_safe_mode(CableConnection *cable, uint32_t test_connection_index)
+{
+    for (uint32_t i = 0; i < cable->connections_amount; i++)
+    {
+        if (i == test_connection_index)
+        {
+            continue;
+        }
+
+        configure_wire_to_safe_mode_default(&cable->wire_connections[i]);
+    }
+
+    configure_test_wire(&cable->wire_connections[test_connection_index]);
+}

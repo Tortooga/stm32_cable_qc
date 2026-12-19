@@ -4,9 +4,11 @@
 
 #define DEBUG_LED_PIN_INDEX 12
 #define DEBUG_LED_PORT GPIOB
+
 /*
     Defines the attributes of a terminal on one end of a wire. 
     A given cable has one or more wires.
+    GPIO peripheral clocks are assumed to be enabled.
 */
 typedef struct 
 {
@@ -36,3 +38,11 @@ typedef struct
     Configures and enables the pin driving the debug led.
 */
 void halt_and_report_error(void);
+
+/*
+    connection_index is the index of the connection to be tested in cable.wire_connections.
+    Configures the pin corresponding to the output terminal on the wire being tested to output.
+    For safety, all other pins are configured to input pulled down.
+    connection_index <= cable.connections_amount.
+*/
+void configure_cable_safe_mode(CableConnection *cable, uint32_t test_connection_index);

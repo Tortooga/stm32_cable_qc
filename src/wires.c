@@ -45,7 +45,7 @@ void configure_wire_to_safe_mode_default(WireConnection *wire)
     For safety, all other pins are configured to input pulled down.
     connection_index < cable.connections_amount.
 */
-void configure_cable_safe_mode(CableConnection *cable, uint32_t test_connection_index)
+void configure_cable_safe_mode_test(CableConnection *cable, uint32_t test_connection_index)
 {
     for (uint32_t i = 0; i < cable->connections_amount; i++)
     {
@@ -58,4 +58,20 @@ void configure_cable_safe_mode(CableConnection *cable, uint32_t test_connection_
     }
 
     configure_test_wire(&cable->wire_connections[test_connection_index]);
+}
+
+/*
+    Validates that the pin corresponding to a wire's output terminal is configured to output.
+    sets/resets output pin.
+*/
+void wire_output_set_reset(WireConnection *wire, bool set)
+{
+    if (get_pin_state(wire->output_terminal.port, wire->output_terminal.pin_index) != PIN_CONF_OUT)
+    {
+        halt_and_report_error();
+    }
+
+    /* All other pins are guaranteed to be configured to input pulled down */
+
+    gpio_pin_set_reset(wire->output_terminal.port, wire->output_terminal.pin_index, set);
 }

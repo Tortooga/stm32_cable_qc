@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "stm32f1xx.h"
 
@@ -45,4 +46,10 @@ void halt_and_report_error(void);
     For safety, all other pins are configured to input pulled down.
     connection_index <= cable.connections_amount.
 */
-void configure_cable_safe_mode(CableConnection *cable, uint32_t test_connection_index);
+void configure_cable_safe_mode_test(CableConnection *cable, uint32_t test_connection_index);
+
+/*
+    Validates that the pin corresponding to a wire's output terminal is configured to output.
+    sets/resets output pin.
+*/
+void wire_output_set_reset(WireConnection *wire, bool set);

@@ -91,8 +91,8 @@ void gpio_pin_push_pull_init(GPIO_TypeDef *port, uint8_t pin_index)
     uint8_t cr_pin_index = gpio_pin_cr_clear(port, pin_index, &cr_is_high);
     
     /* Initialising output value to low in ODR */
-    port->ODR &= ~(1U << pin_index);
-    
+    gpio_pin_set_reset(port, pin_index, false);
+
     /* Setting Configuration in CR register */
     
     if (cr_is_high)
@@ -266,7 +266,7 @@ PinState get_pin_state(GPIO_TypeDef *port, uint8_t pin_index)
 
 /*
     Compares bit mask to a section of bits within a register.
-    section_width is the width of the bit mask; section_width + first_bit_index <= 32 bits.
+    section_width is the width of the bit mask; section_width + first_bit_index < 32 bits.
 */
 bool section_is_equal_to_mask(uint32_t bit_mask, uint32_t reg, uint8_t first_bit_index, uint8_t section_width)
 {

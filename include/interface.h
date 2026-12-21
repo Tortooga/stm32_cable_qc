@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
@@ -41,3 +42,8 @@ void configure_interface_gpio(void);
     Writes the status value in binary onto the status LED's
 */
 void update_status_leds(CableTestStatus status);
+
+/*
+    Updates the status of the gpio pin driving the OUT_ACK led.
+*/
+void update_out_ack_led(bool value);

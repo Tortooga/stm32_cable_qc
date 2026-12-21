@@ -16,8 +16,8 @@ program:
 
 build: bin/firmware.elf
 
-bin/firmware.elf: obj/startup.o obj/main.o obj/hardware.o obj/wires.o linker.ld | bin
-	$(CC) obj/startup.o obj/main.o obj/wires.o obj/hardware.o \
+bin/firmware.elf: obj/startup.o obj/main.o obj/hardware.o obj/wires.o obj/interface.o linker.ld | bin
+	$(CC) obj/startup.o obj/main.o obj/wires.o obj/hardware.o obj/interface.o \
 	-T linker.ld -nostartfiles \
 	$(CPUFLAGS) \
 	$(WFLAGS) \

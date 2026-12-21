@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "interface.h"
@@ -35,9 +36,9 @@ void configure_interface_gpio(void)
 }
 
 /*
-    Writes the status value in binary onto the status LEDs
+    Displays the status value in binary on the status LEDs
 */
-void update_status_leds(CableTestStatus status)
+void update_out_status_leds(CableTestStatus status)
 {
     gpio_pin_set_reset(
         OUT_STATUS_0_PORT,
@@ -53,6 +54,24 @@ void update_status_leds(CableTestStatus status)
 }
 
 /*
+    Displays the wire_index in binary on the status LEDs
+    wire_index < 4
+*/
+void update_out_err_wire_leds(uint8_t wire_index)
+{
+    gpio_pin_set_reset(
+        OUT_ERR_WIRE_0_PORT, 
+        OUT_ERR_WIRE_0_PIN_INDEX, 
+        wire_index & 1U
+    );
+
+    gpio_pin_set_reset(
+        OUT_ERR_WIRE_1_PORT, 
+        OUT_ERR_WIRE_1_PIN_INDEX, 
+        wire_index & (1U << 1)
+    );
+}
+/*
     Updates the status of the gpio pin driving the OUT_ACK led.
 */
 void update_out_ack_led(bool value)
@@ -60,6 +79,19 @@ void update_out_ack_led(bool value)
     gpio_pin_set_reset(
         OUT_ACK_PORT, 
         OUT_ACK_PIN_INDEX, 
+        value
+    );
+}
+
+
+/*
+    Updates the status of the gpio pin driving the OUT_REQ led.
+*/
+void update_out_req_led(bool value)
+{
+    gpio_pin_set_reset(
+        OUT_REQ_PORT,
+        OUT_REQ_PIN_INDEX,
         value
     );
 }

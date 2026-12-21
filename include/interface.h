@@ -39,11 +39,22 @@ typedef enum
 void configure_interface_gpio(void);
 
 /*
-    Writes the status value in binary onto the status LED's
+    Displays the status value in binary on the status LEDs
 */
-void update_status_leds(CableTestStatus status);
+void update_out_status_leds(CableTestStatus status);
 
 /*
     Updates the status of the gpio pin driving the OUT_ACK led.
 */
 void update_out_ack_led(bool value);
+
+/*
+    Updates the status of the gpio pin driving the OUT_REQ led.
+*/
+void update_out_req_led(bool value);
+
+/*
+    Displays the wire_index in binary on the status LEDs
+    wire_index < 4
+*/
+void update_out_err_wire_leds(uint8_t wire_index);

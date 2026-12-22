@@ -1,3 +1,6 @@
+#ifndef WIRES_H
+#define WIRES_H
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -58,3 +61,5 @@ void wire_output_set_reset(WireConnection *wire, bool set);
     Returns the input state of the input terminal pin. 
 */
 bool wire_input_read(WireConnection *wire);
+
+#endif 

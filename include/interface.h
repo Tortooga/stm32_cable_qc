@@ -1,6 +1,9 @@
+#ifndef INTERFACE_H
+#define INTERFACE_H
 #include <stdint.h>
 #include <stdbool.h>
 
+#include "cable_test_routines.h"
 #include "stm32f103xb.h"
 #include "stm32f1xx.h"
 
@@ -24,14 +27,6 @@
 
 #define OUT_STATUS_0_PORT GPIOB
 #define OUT_STATUS_0_PIN_INDEX 9
-
-typedef enum 
-{
-    STATUS_SUCCESS = 0,
-    STATUS_SHORT_CIRCUIT = 1,
-    STATUS_GAP_IN_CIRCUIT = 2,
-    STATUS_TERMINAL_MISSMATCH =3
-} CableTestStatus;
 
 /*
     Configures gpio for all the interface componenents
@@ -65,3 +60,5 @@ void update_out_err_wire_leds(uint8_t wire_index);
     Returns false if the button is not pushed.
 */
 bool read_in_req_button(void);
+
+#endif

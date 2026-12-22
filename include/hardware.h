@@ -1,3 +1,6 @@
+#ifndef HARDWARE_H
+#define HARDWARE_H
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -52,3 +55,5 @@ bool gpio_pin_input_read(GPIO_TypeDef *port, uint8_t pin_index);
     Returns unknown if the pin state is invalid
 */
 PinState get_pin_state(GPIO_TypeDef *port, uint8_t pin_index);
+
+#endif

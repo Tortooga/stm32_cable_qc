@@ -58,3 +58,10 @@ void update_out_req_led(bool value);
     wire_index < 4
 */
 void update_out_err_wire_leds(uint8_t wire_index);
+
+/*
+    Reads the status of the gpio pin connected to the IN_REQ button.
+    Returns true if the button is pushed.
+    Returns false if the button is not pushed.
+*/
+bool read_in_req_button(void);

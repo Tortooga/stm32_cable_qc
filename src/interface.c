@@ -9,6 +9,9 @@
 */
 void configure_interface_gpio(void)
 {
+    /*
+        Output Pins
+    */
     gpio_pin_push_pull_init(
         OUT_ACK_PORT, 
         OUT_ACK_PIN_INDEX
@@ -32,6 +35,14 @@ void configure_interface_gpio(void)
     gpio_pin_push_pull_init(
         OUT_STATUS_1_PORT, 
         OUT_STATUS_1_PIN_INDEX
+    );
+
+    /*
+        Input Pins
+    */
+    gpio_pin_input_pull_up_init(
+        IN_REQ_PORT, 
+        IN_REQ_PIN_INDEX
     );
 }
 
@@ -93,5 +104,18 @@ void update_out_req_led(bool value)
         OUT_REQ_PORT,
         OUT_REQ_PIN_INDEX,
         value
+    );
+}
+
+/*
+    Reads the status of the gpio pin connected to the IN_REQ button.
+    Returns true if the button is pushed.
+    Returns false if the button is not pushed.
+*/
+bool read_in_req_button(void)
+{
+    return !gpio_pin_input_read(
+        IN_REQ_PORT, 
+        IN_REQ_PIN_INDEX
     );
 }

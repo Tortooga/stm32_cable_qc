@@ -3,6 +3,7 @@
 
 #include "interface.h"
 #include "hardware.h"
+#include "cable_test_routines.h"
 
 /*
     Configures gpio pin for all the interface components

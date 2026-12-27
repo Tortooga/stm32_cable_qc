@@ -61,4 +61,7 @@ void update_out_err_wire_leds(uint8_t wire_index);
 */
 bool read_in_req_button(void);
 
+// Resets all the flag and status LEDS.
+void reset_interface_leds(void);
+
 #endif

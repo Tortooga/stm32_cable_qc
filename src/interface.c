@@ -120,3 +120,13 @@ bool read_in_req_button(void)
         IN_REQ_PIN_INDEX
     );
 }
+
+// Resets all the flag and status LEDS.
+void reset_interface_leds(void)
+{
+    update_out_status_leds(0);
+    update_out_err_wire_leds(0);
+
+    update_out_req_led(false);
+    update_out_ack_led(false);
+}
